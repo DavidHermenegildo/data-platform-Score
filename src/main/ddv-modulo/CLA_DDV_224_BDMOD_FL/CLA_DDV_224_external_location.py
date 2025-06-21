@@ -19,8 +19,8 @@
 
 # COMMAND ----------
 
-STORAGE_CREDENTIAL  = "aws-databricks-unitycatalog"
-USER_ACCOUNT        = "tic-czapana@cajalosandes.pe"
+STORAGE_CREDENTIAL  = f"cla-aws-dtbk-ws-{AWS_ENV}"
+USER_ACCOUNT        = "databricks-cla@cajalosandes.pe"
 
 # COMMAND ----------
 

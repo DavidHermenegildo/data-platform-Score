@@ -1,14 +1,27 @@
 # Databricks notebook source
-# ************************************  CAJA LOS ANDES  *****************************************************
-#                                            DDV
-#   SOLUTION    :   DATA DOMAINS
-#   SOURCE      :   RDV
-#   TARGET      :   DDV
-#---------------------------------------------------------------------------------------------------------------------
-#   VERSION             TEAM                   FECHA                            DESCRIPCION
-#---------------------------------------------------------------------------------------------------------------------
-#     1.0           ARCHITECTURE        10/06/2025         Creating Tables for Caja Los Andes' Lakehouse 224 
-#************************************************************************************************************
+# MAGIC %md
+# MAGIC # PROYECTO: Score Pyme
+# MAGIC
+# MAGIC **Descripción:**  
+# MAGIC Ingesta Full Load de la tabla scorepred_basercc en la capa DDV
+# MAGIC
+# MAGIC **Autor:** Aydee Zapana | Data Engineer  
+# MAGIC **Fecha:** 2025-06-10  
+# MAGIC
+# MAGIC **Parámetros:**  
+# MAGIC - `env` (feature, cert, prod)
+# MAGIC
+# MAGIC **Fuente:**  
+# MAGIC - s3://cla-vir-lh-{AWS_ENV}-rdv-224/data/BD_MOD/scorepred_basercc
+# MAGIC
+# MAGIC **Destino:**  
+# MAGIC - ddv_maestras_feature.mae_scores.cross_scorepyme
+# MAGIC
+# MAGIC **Versiones:**
+# MAGIC
+# MAGIC |    Fecha    |   Responsable  |                             Descripción                            |
+# MAGIC |-------------|----------------|--------------------------------------------------------------------|
+# MAGIC | 10-06-2025  | Aydee Zapana   | Ingesta Full Load capa DDV tabla scorepred_basercc                 |
 
 # COMMAND ----------
 
@@ -139,7 +152,6 @@ df_preprocesado.write.format("delta") \
 print(f"Cantidad de registros procesados: {df_preprocesado.count()}")
 
 print(f"Tabla procesada exitosamente: {DBX_CATALOG}.{DBX_SCHEMA}.{TABLE_NAME_DDV}")
-display(df_preprocesado.limit(1))
 
 df_preprocesamiento.unpersist()
 del df_preprocesamiento

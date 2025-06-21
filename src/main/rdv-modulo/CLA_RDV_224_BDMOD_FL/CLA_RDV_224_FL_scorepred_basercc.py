@@ -1,14 +1,28 @@
 # Databricks notebook source
-# ************************************  CAJA LOS ANDES  **************************************************************
-#                                            UDV
-#   SOLUTION    :   DATA DOMAINS
-#   SOURCE      :   226
-#   TARGET      :   RDV
-#---------------------------------------------------------------------------------------------------------------------
-#   VERSION             TEAM                   FECHA                            DESCRIPCION
-#---------------------------------------------------------------------------------------------------------------------
-#     1.0           ARCHITECTURE            11/06/2025         Creating Tables for Caja Los Andes' Lakehouse 224 
-#*********************************************************************************************************************
+# MAGIC %md
+# MAGIC # PROYECTO: Score Pyme
+# MAGIC
+# MAGIC **Descripción:**  
+# MAGIC CAPA RDV: Ingesta Full Load de la tabla scorepred_basercc procedente del servior 224
+# MAGIC
+# MAGIC **Autor:** Aydee Zapana | Data Engineer  
+# MAGIC **Fecha:** 2025-06-10  
+# MAGIC
+# MAGIC **Parámetros:**  
+# MAGIC - `env` (feature, cert, prod)
+# MAGIC
+# MAGIC **Fuente:**  
+# MAGIC -  BD_MOD.pyme.scorepred_basercc
+# MAGIC
+# MAGIC **Destino:**  
+# MAGIC - s3://cla-vir-lh-{AWS_ENV}-rdv-224/data/BD_MOD/scorepred_basercc
+# MAGIC
+# MAGIC **Versiones:**
+# MAGIC
+# MAGIC |    Fecha    |   Responsable  |                             Descripción                            |
+# MAGIC |-------------|----------------|--------------------------------------------------------------------|
+# MAGIC | 10-06-2025  | Aydee Zapana   | Ingesta Full Load capa RDV de la tabla scorepred_basercc           |
+# MAGIC
 
 # COMMAND ----------
 
