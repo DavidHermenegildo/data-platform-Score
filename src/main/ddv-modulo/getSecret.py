@@ -89,11 +89,11 @@ region_name = dbutils.widgets.get("SECRET_MANAGER_REGION")
 aws_env = dbutils.widgets.get("AWS_ENV")
 aws_layer_rdv = dbutils.widgets.get("AWS_LAYER_RDV")
 aws_layer_udv = dbutils.widgets.get("AWS_LAYER_UDV")
-aws_layer_udv = dbutils.widgets.get("AWS_LAYER_DDV")
+aws_layer_ddv = dbutils.widgets.get("AWS_LAYER_DDV")
 print(f"El valor de AWS_ENV es: {aws_env}")
 print(f"El valor de AWS_LAYER_RDV es: {aws_layer_rdv}")
 print(f"El valor de AWS_LAYER_UDV es: {aws_layer_udv}")
-print(f"El valor de AWS_LAYER_UDV es: {aws_layer_ddv}")
+print(f"El valor de AWS_LAYER_DDV es: {aws_layer_ddv}")
 
 secretos = Secrets(secret_name=secret_name, region_name=region_name, aws_env=aws_env, aws_layer_rdv=aws_layer_rdv, aws_layer_udv=aws_layer_udv, aws_layer_ddv=aws_layer_ddv)
 
