@@ -15,11 +15,12 @@ import boto3
 from botocore.exceptions import ClientError
 
 class Secrets:
-    def __init__(self, secret_name: str, region_name: str, aws_env: str = None, aws_layer_rdv: str = None, aws_layer_udv: str = None) -> None:
+    def __init__(self, secret_name: str, region_name: str, aws_env: str = None, aws_layer_rdv: str = None, aws_layer_udv: str = None, aws_layer_ddv: str = None) -> None:
         self.__secret_name = secret_name
         self.__aws_env = aws_env
         self.__aws_layer_rdv = aws_layer_rdv
         self.__aws_layer_udv = aws_layer_udv
+        self.__aws_layer_ddv = aws_layer_ddv
         self.__client = boto3.session.Session().client(
             service_name='secretsmanager',
             region_name=region_name
@@ -66,6 +67,10 @@ class Secrets:
         return self.__aws_layer_udv
 
     @property
+    def AWS_LAYER_DDV(self):
+        return self.__aws_layer_ddv
+
+    @property
     def JDBC_URL(self):
         return f"jdbc:sqlserver://{self.AWS_HOST}:{self.AWS_PORT};database={self.AWS_DB_MOD}"
     
@@ -84,11 +89,13 @@ region_name = dbutils.widgets.get("SECRET_MANAGER_REGION")
 aws_env = dbutils.widgets.get("AWS_ENV")
 aws_layer_rdv = dbutils.widgets.get("AWS_LAYER_RDV")
 aws_layer_udv = dbutils.widgets.get("AWS_LAYER_UDV")
+aws_layer_ddv = dbutils.widgets.get("AWS_LAYER_DDV")
 print(f"El valor de AWS_ENV es: {aws_env}")
 print(f"El valor de AWS_LAYER_RDV es: {aws_layer_rdv}")
 print(f"El valor de AWS_LAYER_UDV es: {aws_layer_udv}")
+print(f"El valor de AWS_LAYER_DDV es: {aws_layer_ddv}")
 
-secretos = Secrets(secret_name=secret_name, region_name=region_name, aws_env=aws_env, aws_layer_rdv=aws_layer_rdv, aws_layer_udv=aws_layer_udv)
+secretos = Secrets(secret_name=secret_name, region_name=region_name, aws_env=aws_env, aws_layer_rdv=aws_layer_rdv, aws_layer_udv=aws_layer_udv, aws_layer_ddv=aws_layer_ddv)
 
 AWS_HOST = secretos.AWS_HOST
 AWS_PORT = secretos.AWS_PORT
@@ -100,5 +107,6 @@ connection_properties = secretos.CONNECTION_PROPERTIES
 AWS_ENV = secretos.AWS_ENV
 AWS_LAYER_RDV = secretos.AWS_LAYER_RDV
 AWS_LAYER_UDV = secretos.AWS_LAYER_UDV
+AWS_LAYER_DDV = secretos.AWS_LAYER_DDV
 
 print(f"El valor de AWS_DB_MOD es: {AWS_DB_MOD}")
