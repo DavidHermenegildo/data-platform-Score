@@ -143,6 +143,8 @@ df_preprocesamiento = (spark.read.format("delta")
                     .load(f"{PATH_STORAGE_DATA_RDV}/{TABLE_NAME_RDV}/")
                     .dropDuplicates())
 
+df_preprocesamiento = df_preprocesamiento.withColumn("nCodSBS", col("nCodSBS").cast("int"))
+
 df_preprocesado= clean_dataframe(df_preprocesamiento)
 
 df_preprocesado.write.format("delta") \
