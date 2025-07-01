@@ -12,7 +12,7 @@
 # MAGIC - `env` (feature, cert, prod)
 # MAGIC
 # MAGIC **Fuente:**  
-# MAGIC - s3://cla-vir-lh-{AWS_ENV}-rdv-224/data/BD_MOD/scorepred_basercc
+# MAGIC - s3://cla-vir-lh-{AWS_ENV}-rdv-224/data/BD_MOD/scorepred_basercc_202505
 # MAGIC
 # MAGIC **Destino:**  
 # MAGIC - ddv_maestras_feature.mae_scores.cross_scorepyme
@@ -22,11 +22,12 @@
 # MAGIC |    Fecha    |   Responsable  |                             Descripción                            |
 # MAGIC |-------------|----------------|--------------------------------------------------------------------|
 # MAGIC | 10-06-2025  | Aydee Zapana   | Ingesta Full Load capa DDV tabla scorepred_basercc                 |
+# MAGIC | 01-07-2025  | Aydee Zapana   | Se cambió el nombre de la tabla fuente a scorepred_basercc_202505                 |
 
 # COMMAND ----------
 
 DATABASE_RDV    = "BD_MOD"
-TABLE_NAME_RDV  = "scorepred_basercc"
+TABLE_NAME_RDV  = "scorepred_basercc_202505"
 CATALOG_DDV     = "maestras"
 SCHEMA_DDV      = "scores"
 TABLE_NAME_DDV  = "cross_scorepyme"
