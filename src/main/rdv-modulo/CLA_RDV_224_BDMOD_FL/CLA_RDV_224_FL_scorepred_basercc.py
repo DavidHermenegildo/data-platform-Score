@@ -22,6 +22,7 @@
 # MAGIC |    Fecha    |   Responsable  |                             Descripción                            |
 # MAGIC |-------------|----------------|--------------------------------------------------------------------|
 # MAGIC | 10-06-2025  | Aydee Zapana   | Ingesta Full Load capa RDV de la tabla scorepred_basercc           |
+# MAGIC | 01-07-2025  | Aydee Zapana   | Se cambió el nombre de la tabla fuente a scorepred_basercc_202505                 |
 # MAGIC
 
 # COMMAND ----------
@@ -41,7 +42,7 @@ LIMIT = 150 if AWS_ENV != "prod" else None
 # COMMAND ----------
 
 DATABASE_RDV        = "BD_MOD"
-TABLE_RDV           = "scorepred_basercc"
+TABLE_RDV           = "scorepred_basercc_202505"
 SCHEMA_RDV          = "pyme"
 COLUMN_CONTROL_RDV  = "ClasificacionScore"
 
