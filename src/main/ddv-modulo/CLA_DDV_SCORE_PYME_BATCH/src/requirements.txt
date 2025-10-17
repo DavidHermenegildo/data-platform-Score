@@ -1,0 +1,14 @@
+# Librerías
+numpy==1.26.4
+scipy==1.14.1
+
+# Machine Learning (LightGBM)
+lightgbm==4.6.0
+scikit-learn==1.6.1
+
+# AWS SDK  (LightGBM)
+boto3==1.35.0
+
+# Dependencias de scikit-learn
+joblib==1.4.2
+threadpoolctl==3.5.0
